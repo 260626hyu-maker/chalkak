@@ -59,16 +59,18 @@ body.lift #cam{transform:scale(.93) translateY(calc(var(--top) + 6px));border-ra
 #frame.off{box-shadow:0 0 0 100vmax rgba(0,0,0,0)}#frame.off i,#frame.off b{opacity:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #flash.go{animation:fl .32s ease-out}@keyframes fl{0%{opacity:.85}100%{opacity:0}}
-.bar{position:absolute;left:0;right:0;top:0;padding:calc(var(--top) + 10px) 14px 0;display:flex;align-items:center;gap:8px}
+.bar{position:absolute;left:0;right:0;top:0;padding:calc(var(--top) + 10px) 14px 0;display:flex;align-items:center;gap:6px}
 .ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;flex:none}
 #cam .ib{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 #cam .ib.on{background:#fff;color:#000}
 .pill{height:36px;padding:0 14px;border-radius:18px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .pill svg.i{width:17px;height:17px}
 .pill .sd{width:8px;height:8px;border-radius:50%;background:var(--pen);box-shadow:0 0 0 3px rgba(255,82,71,.3)}
-#speedBtn.fast .sd{background:#ffd60a;box-shadow:0 0 0 3px rgba(255,214,10,.3)}
-.grow{flex:1;display:flex;justify-content:center;gap:8px}
-@media (max-width:380px){.bar{gap:5px;padding-left:10px;padding-right:10px}.pill{padding:0 10px;font-size:13px}#cropBtn span{display:none}}
+#aiBtn.flash .sd{background:#ffd60a;box-shadow:0 0 0 3px rgba(255,214,10,.3)}
+#cropBtn .of,#cropBtn.full .oc{display:none}#cropBtn.full .of{display:block}
+.grow{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.bar .pill{flex:none}
+@media (max-width:380px){.bar{gap:5px;padding-left:10px;padding-right:10px}.pill{padding:0 10px;font-size:13px}#aiBtn{padding:0 10px}}
 #camMsg{position:absolute;left:20px;right:20px;top:34%;text-align:center;display:grid;gap:12px;justify-items:center}
 #camMsg[hidden]{display:none}
 #camMsg b{font-size:20px;font-weight:700}#camMsg p{margin:0;color:rgba(255,255,255,.72);font-size:15px;max-width:30ch}
@@ -108,8 +110,8 @@ body.mark #shut span{background:var(--pen)}
   <div class="bar">
     <button class="ib" id="histBtn" aria-label="풀이 기록"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>
     <div class="grow">
-      <button class="pill" id="cropBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg><span>틀 안만</span></button>
-      <button class="pill" id="speedBtn" aria-label="풀이 방식 바꾸기"><i class="sd"></i><span>깊게</span></button>
+      <button class="ib" id="cropBtn" aria-label="틀 안만 보내기"><svg class="i oc" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg><svg class="i of" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/></svg></button>
+      <button class="pill" id="aiBtn" aria-label="AI 모델 바꾸기"><i class="sd"></i><span>Hydrogen</span></button>
       <button class="pill" id="zoomBtn" hidden>1×</button>
     </div>
     <button class="ib" id="torchBtn" aria-label="손전등" hidden><svg class="i" viewBox="0 0 24 24"><path d="M7 2h10v4l-3 4v12h-4V10L7 6z"/><path d="M7 6h10M12 14v2"/></svg></button>
@@ -306,7 +308,7 @@ body.kb .foot{padding-bottom:10px}
     </div>
     <label class="field"><span>Gemini API 키</span><input id="key" class="mono" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="여기에 붙여넣기"></label>
     <div class="keyrow"><button class="sbtn" id="keyTest" type="button">키 확인</button><p id="keyStat" class="stat">넣은 키가 실제로 되는지 바로 확인해요.</p></div>
-    <p class="hint">무료 키 받기: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a><br>홈 화면 앱과 Safari는 저장 공간이 따로라서, 홈 화면 앱에서 한 번 더 넣어야 해요.</p>
+    <p class="hint">무료 키 받기: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a><br>키는 한 번 넣으면 저장돼요. 다만 홈 화면 앱과 Safari는 저장 공간이 따로라서 각각 한 번씩 넣어야 해요.</p>
     <label class="field"><span>내 수준</span><input id="level" placeholder="예: 고1, 고2 물리"></label>
     <div class="field"><span>설명 길이</span><div class="seg" id="detail"><button data-v="간단히">간단히</button><button data-v="보통">보통</button><button data-v="자세히">자세히</button></div></div>
     <button class="btn" id="done">완료</button>
@@ -337,12 +339,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement, body=document.body;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const API='https://generativelanguage.googleapis.com/v1beta';
-const SPEED={deep:{model:'gemini-4-hydrogen',level:'high',label:'깊게'},fast:{model:'gemini-4-hydrogen',level:'low',label:'빠르게'}};
-const BACKUP='gemini-3.8-flash';
-const NAME={'gemini-4-hydrogen':'Gemini 4 Hydrogen','gemini-3.8-flash':'Gemini 3.8 Flash'};
-const DEF={key:'',speed:'deep',level:'고등학생',detail:'보통',crop:true,mode:'quick'};
-const old=LS.get('chalkak.settings',{});if(old.geminiKey&&!old.key)old.key=old.geminiKey;
-const set=Object.assign({},DEF,old);if(!SPEED[set.speed])set.speed='deep';
+const AI={hydrogen:{model:'gemini-4-hydrogen',label:'Hydrogen',backup:'gemini-3.8-flash',tip:'Hydrogen: 더 똑똑해요. 어려운 문제용, 조금 오래 걸려요'},flash:{model:'gemini-3.8-flash',label:'Flash',backup:'gemini-3.1-flash-lite',tip:'Flash: 빨라요. 쉬운 문제·답 확인용'}};
+const NAME={'gemini-4-hydrogen':'Gemini 4 Hydrogen','gemini-3.8-flash':'Gemini 3.8 Flash','gemini-3.1-flash-lite':'Gemini 3.1 Flash-Lite'};
+const SHORT=m=>(NAME[m]||m).replace('Gemini ','');
+const DEF={key:'',ai:'hydrogen',level:'고등학생',detail:'보통',crop:true,mode:'quick'};
+const old=LS.get('chalkak.settings',{});if(old.geminiKey&&!old.key)old.key=old.geminiKey;if(!old.ai&&old.speed==='fast')old.ai='flash';
+const set=Object.assign({},DEF,old);if(!AI[set.ai])set.ai='hydrogen';
 const save=()=>{const o={};for(const k in DEF)o[k]=set[k];LS.set('chalkak.settings',o)};save();
 const PRESETS=[
   {t:'전체 풀이',p:''},
@@ -398,12 +400,14 @@ async function startCam(){
     camMsg('');
   }catch(e){
     stream=null;
-    if(e.name==='NotAllowedError')camMsg('카메라 권한이 꺼져 있어요','설정 앱 → Safari → 카메라를 허용으로 바꾼 뒤 다시 시도해줘.');
+    if(e.name==='NotAllowedError')camMsg('카메라 권한이 꺼져 있어요','Safari 주소창의 메뉴 → 웹사이트 설정 → 카메라를 ‘허용’으로 바꾼 뒤 다시 시도해줘.');
     else camMsg('카메라를 켜지 못했어요',e.message||'다른 앱이 카메라를 쓰고 있는지 확인해줘.');
   }
 }
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;track=null;video.srcObject=null}}
-document.addEventListener('visibilitychange',()=>document.hidden?stopCam():startCam());
+const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+/* 홈 화면 웹 앱에서는 카메라를 다시 켤 때마다 iOS가 허용을 또 물어서, 끊긴 경우에만 다시 켜요 */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!standalone)stopCam()}else if(!stream||!track||track.readyState!=='live'){stopCam();startCam()}});
 $('#camRetry').addEventListener('click',()=>{stopCam();startCam()});
 $('#camPick').addEventListener('click',()=>$('#file').click());
 $('#torchBtn').addEventListener('click',async()=>{if(!track)return;torch=!torch;try{await track.applyConstraints({advanced:[{torch}]});$('#torchBtn').classList.toggle('on',torch)}catch{torch=false;toast('손전등을 켤 수 없어요')}});
@@ -433,12 +437,12 @@ FR.addEventListener('pointerup',fEnd);FR.addEventListener('pointercancel',fEnd);
 addEventListener('resize',()=>requestAnimationFrame(applyFrame));
 $('#resetFrame').addEventListener('click',()=>{fr=null;LS.del('chalkak.frame');closeSheet($('#sets'));setTimeout(applyFrame,560);toast('촬영 틀을 처음 크기로 돌렸어요',1600)});
 
-function setCrop(){FR.classList.toggle('off',!set.crop);$('#cropBtn span').textContent=set.crop?'틀 안만':'화면 전체'}
+function setCrop(){FR.classList.toggle('off',!set.crop);$('#cropBtn').classList.toggle('full',!set.crop);$('#cropBtn').setAttribute('aria-label',set.crop?'틀 안만 보내는 중 (누르면 화면 전체)':'화면 전체 보내는 중 (누르면 틀 안만)')}
 $('#cropBtn').addEventListener('click',()=>{set.crop=!set.crop;save();setCrop();toast(set.crop?'틀 안쪽만 보내요':'보이는 화면 전체를 보내요',1600)});
 function setMode(){body.classList.toggle('mark',set.mode==='mark');$$('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===set.mode));$('#shut').setAttribute('aria-label',set.mode==='mark'?'찍고 표시하기':'찍고 바로 풀기')}
 $$('.modes button').forEach(b=>b.addEventListener('click',()=>{set.mode=b.dataset.m;save();setMode()}));
-function setSpeed(){$('#speedBtn span').textContent=SPEED[set.speed].label;$('#speedBtn').classList.toggle('fast',set.speed==='fast')}
-$('#speedBtn').addEventListener('click',()=>{set.speed=set.speed==='deep'?'fast':'deep';save();setSpeed();toast(set.speed==='deep'?'깊게: 어려운 문제용, 조금 오래 걸려요':'빠르게: 쉬운 문제·답 확인용',1800)});
+function setAI(){$('#aiBtn span').textContent=AI[set.ai].label;$('#aiBtn').classList.toggle('flash',set.ai==='flash')}
+$('#aiBtn').addEventListener('click',()=>{set.ai=set.ai==='hydrogen'?'flash':'hydrogen';save();setAI();toast(AI[set.ai].tip,2000)});
 
 $('#chips').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.t)}</button>`).join('');
 function setPreset(i){preset=i;$$('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
@@ -523,7 +527,7 @@ async function gemini(c,cfg,onText,onThought,signal){
   if(!set.key){const e=new Error('nokey');e.code='nokey';throw e}
   const msgs=c.messages.filter(m=>m.text&&m.text.trim());
   if(msgs.length&&msgs[msgs.length-1].role==='assistant')msgs.pop();
-  const b64=c.img.split(',')[1],thinking={includeThoughts:true};if(cfg.level)thinking.thinkingLevel=cfg.level;
+  const b64=c.img.split(',')[1],thinking={includeThoughts:true};
   const res=await fetch(`${API}/models/${encodeURIComponent(cfg.model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(set.key)}`,{method:'POST',signal,headers:{'content-type':'application/json'},
     body:JSON.stringify({systemInstruction:{parts:[{text:sys()}]},generationConfig:{thinkingConfig:thinking},contents:msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:i===0?[{inlineData:{mimeType:'image/jpeg',data:b64}},{text:m.text}]:[{text:m.text}]}))})});
   if(!res.ok)await fail(res);
@@ -568,7 +572,7 @@ function fill(el,text){
   el.innerHTML=h;
   el.querySelectorAll('p').forEach(p=>{if(/^\s*(최종\s*)?(정)?답\s*[:：]/.test(p.textContent))p.classList.add('final')});
 }
-function meta(){return(NAME[convo.model]||convo.model||'')+(convo.speed?' · '+SPEED[convo.speed].label:'')+' · '+when(convo.created)}
+function meta(){return(NAME[convo.model]||convo.model||'')+' · '+when(convo.created)}
 function renderConvo(){
   const box=$('#msgs');box.innerHTML='';
   const sh=document.createElement('button');sh.className='shot';sh.setAttribute('aria-label','찍은 문제 크게 보기');const im=new Image();im.alt='찍은 문제';im.src=convo.img;sh.append(im);sh.addEventListener('click',()=>{$('#viewer img').src=convo.img;$('#viewer').hidden=false});box.append(sh);
@@ -584,7 +588,7 @@ function thumbOf(c){const k=240/Math.max(c.width,c.height),t=document.createElem
 function titleOf(t){const l=(t||'').split('\n').map(s=>s.replace(/[#*>`_~\-]|\$+/g,'').replace(/\\[a-z]+/gi,'').trim()).find(s=>s.length>1)||'풀이';return l.length>38?l.slice(0,38)+'…':l}
 function startConvo(c,marked,text){
   const f=buildFirst(marked,text);
-  convo={id:Date.now().toString(36),created:Date.now(),img:c.toDataURL('image/jpeg',.86),thumb:thumbOf(c),title:'',model:SPEED[set.speed].model,speed:set.speed,messages:[{role:'user',text:f.text,show:f.show}]};
+  convo={id:Date.now().toString(36),created:Date.now(),img:c.toDataURL('image/jpeg',.86),thumb:thumbOf(c),title:'',model:AI[set.ai].model,messages:[{role:'user',text:f.text,show:f.show}]};
   $('#q').value='';clearQuote();
   renderConvo();openSheet($('#ans'));$('#aBody').scrollTop=0;
   if(!set.key){showErr({code:'nokey'});return}
@@ -594,11 +598,11 @@ function setBusy(b){$('#fsend').innerHTML=b?ICON.stop:ICON.send;$('#fsend').setA
 async function run(){
   $$('#msgs .err').forEach(x=>x.remove());
   const m={role:'assistant',text:''};convo.messages.push(m);
-  const el=renderConvo(),sp=SPEED[set.speed];convo.model=sp.model;convo.speed=set.speed;$('#aMeta').textContent=meta();
+  const el=renderConvo(),sp=AI[set.ai];convo.model=sp.model;$('#aMeta').textContent=meta();
   const qs=$$('#msgs .qb');if(qs.length>1)qs[qs.length-1].scrollIntoView({block:'start',behavior:'smooth'});
   ac=new AbortController();setBusy(true);
   let raf=0,th='',head='';const t0=Date.now();
-  const label=()=>`${convo.messages.length>2?'생각하는 중':set.speed==='deep'?'깊게 생각하는 중':'문제 읽는 중'} · ${Math.floor((Date.now()-t0)/1000)}초`;
+  const label=()=>`${convo.messages.length>2?'생각하는 중':set.ai==='hydrogen'?'깊게 생각하는 중':'문제 읽는 중'} · ${Math.floor((Date.now()-t0)/1000)}초`;
   const wait=()=>{if(!m.text)el.innerHTML=THINK(label(),head)};wait();
   const tick=setInterval(wait,1000);
   const paint=()=>{raf=0;fill(el,m.text)};
@@ -608,8 +612,8 @@ async function run(){
     try{await gemini(convo,sp,onText,onThought,ac.signal)}
     catch(e){
       if(m.text||e.name==='AbortError'||![404,429,500,503].includes(e.status))throw e;
-      convo.model=BACKUP;$('#aMeta').textContent=meta();toast(e.status===429?'Hydrogen 한도에 걸려서 3.8 Flash로 풀게요':'Hydrogen이 응답하지 않아 3.8 Flash로 풀게요',2600);
-      await gemini(convo,{model:BACKUP},onText,onThought,ac.signal);
+      convo.model=sp.backup;$('#aMeta').textContent=meta();toast(`${SHORT(sp.model)}${e.status===429?' 한도에 걸려서':'이 응답하지 않아서'} ${SHORT(sp.backup)}로 풀게요`,2600);
+      await gemini(convo,{model:sp.backup},onText,onThought,ac.signal);
     }
     if(!m.text.trim())throw new Error('빈 답이 왔어요. 다시 시도해줘.');
   }catch(e){
@@ -688,9 +692,9 @@ $('#keyTest').addEventListener('click',async()=>{
   if(!set.key){out.className='stat bad';out.textContent='키를 먼저 붙여넣어 줘.';return}
   out.textContent='확인하는 중…';b.disabled=true;
   try{
-    const res=await fetch(`${API}/models/${SPEED.fast.model}:generateContent?key=${encodeURIComponent(set.key)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'ok'}]}],generationConfig:{thinkingConfig:{thinkingLevel:'low'}}})});
+    const res=await fetch(`${API}/models/${AI.flash.model}:generateContent?key=${encodeURIComponent(set.key)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'ok'}]}]})});
     if(!res.ok)await fail(res);
-    out.className='stat ok';out.textContent='정상이에요. 바로 문제를 찍어 보세요.';
+    out.className='stat ok';out.textContent='정상이에요. Hydrogen과 Flash 둘 다 이 키로 써요.';
   }catch(e){out.className='stat bad';out.innerHTML=`${esc(friendly(e)[0])}<small>${esc(rawOf(e))}</small>`}
   finally{b.disabled=false}
 });
@@ -700,12 +704,11 @@ $('#wipe').addEventListener('click',async e=>{if(Date.now()-wipeArm>3000){wipeAr
 function frameTip(){if(LS.get('chalkak.frameTip',0))return;setTimeout(()=>{if(body.classList.contains('lift')||!$('#editor').hidden)return;LS.set('chalkak.frameTip',1);toast('틀의 모서리나 가장자리를 끌면 크기를 바꿀 수 있어요',4000)},2200)}
 
 /* ---------- 시작 ---------- */
-setCrop();setMode();setSpeed();setPreset(0);setBusy(false);startCam();DB.all().then(a=>setLast(a[0]));
+setCrop();setMode();setAI();setPreset(0);setBusy(false);startCam();DB.all().then(a=>setLast(a[0]));
 requestAnimationFrame(()=>requestAnimationFrame(applyFrame));
 if(!set.key)setTimeout(openSettings,400);else frameTip();
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-if(ios&&!standalone&&!LS.get('chalkak.tip',0)){setTimeout(()=>toast('공유 버튼 → 홈 화면에 추가하면 앱처럼 열려요',5000),1800);LS.set('chalkak.tip',1)}
+if(ios&&!standalone&&!LS.get('chalkak.tip',0)){setTimeout(()=>toast('주소창 메뉴 → 웹사이트 설정 → 카메라 ‘허용’으로 두면 다시 안 물어봐요',5500),1800);LS.set('chalkak.tip',1)}
 }
 </script>
 </body>
